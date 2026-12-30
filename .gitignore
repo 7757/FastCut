@@ -2,6 +2,7 @@
 FastCut.app/
 *.app/
 build/
+.build/
 
 # macOS
 .DS_Store

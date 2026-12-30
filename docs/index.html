@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FastCut — 你的 Mac 剪贴板,快如闪电</title>
-<meta name="description" content="FastCut 是一款原生、轻量、开源的 macOS 剪贴板历史管理器。常驻菜单栏,一个快捷键唤起历史,文本 / 图片 / 链接搜一下就粘贴。">
+<title>FastCut 2.0 — 你的 Mac 智能剪贴板工作台，快如闪电</title>
+<meta name="description" content="FastCut 2.0 是一款原生、轻量、开源的 macOS 智能剪贴板工作台。双栏实时预览、Apple Vision 图片 OCR 搜索、复用本地智能体额度的 AI 翻译与截图翻译。">
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
-<meta property="og:title" content="FastCut — a lightning-fast clipboard for macOS">
-<meta property="og:description" content="Native, lightweight, open-source clipboard-history manager for macOS.">
+<meta property="og:title" content="FastCut 2.0 — Lightning-fast clipboard & AI screenshot translation for macOS">
+<meta property="og:description" content="Native macOS clipboard workspace with split-pane live preview, Apple Vision OCR search, and local AI screenshot translation.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="popup.png">
 <meta name="theme-color" content="#ffffff">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=9">
+<link rel="stylesheet" href="styles.css?v=10">
 </head>
 <body>
 
@@ -53,24 +53,24 @@
   <div class="glow a"></div>
   <div class="glow b"></div>
   <div class="wrap">
-    <span class="eyebrow reveal"><span class="dot"></span> <span data-i18n="hero_eyebrow">开源 · 原生 macOS · MIT 协议</span></span>
-    <h1 class="reveal" data-i18n="hero_h1">你的 Mac 剪贴板,<br><span class="gradient-text">快如闪电</span></h1>
-    <p class="sub reveal" data-i18n="hero_sub">常驻菜单栏,一个快捷键唤起剪贴板历史 —— 文本、图片、链接,搜一下,回车粘贴。<br>原生、轻量、开源,几乎无感。</p>
+    <span class="eyebrow reveal"><span class="dot"></span> <span data-i18n="hero_eyebrow">FastCut 2.0 · 原生 macOS · 双栏预览 & 本地 AI 截图翻译</span></span>
+    <h1 class="reveal" data-i18n="hero_h1">你的 Mac 剪贴板,<br><span class="gradient-text">快如闪电，更懂 AI</span></h1>
+    <p class="sub reveal" data-i18n="hero_sub">双栏实时预览、Apple Vision 截图搜字、置顶收藏与分类筛选，更可直接复用本机智能体额度（agy / Claude / Codex / Ollama）一键截图翻译。<br>纯 Swift 原生打造，零第三方依赖。</p>
     <div class="actions reveal">
-      <a class="btn btn-primary btn-lg" href="#download" data-i18n="btn_download">免费下载</a>
+      <a class="btn btn-primary btn-lg" href="#download" data-i18n="btn_download">免费下载 v2.0</a>
       <a class="btn btn-ghost btn-lg" href="https://github.com/7757/FastCut" target="_blank" rel="noopener">
         <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
         <span data-i18n="btn_github_view">在 GitHub 查看</span>
       </a>
     </div>
-    <p class="meta reveal" data-i18n="hero_meta">适用于 macOS 14 或更高 · Apple Silicon · 免费</p>
+    <p class="meta reveal" data-i18n="hero_meta">适用于 macOS 14 或更高 · Apple Silicon · 开源免费 (MIT)</p>
     <button class="stat reveal" id="stat" type="button" hidden>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
       <span id="stat-num">–</span> <span id="stat-label"></span>
     </button>
 
     <div class="shot reveal">
-      <img src="popup.png" alt="FastCut clipboard popup" width="900">
+      <img src="popup.png?v=20" alt="FastCut 2.0 split-pane clipboard & AI translation" width="960">
     </div>
   </div>
 </header>
@@ -79,21 +79,21 @@
 <section class="section-pad" id="features">
   <div class="wrap">
     <div class="section-head reveal">
-      <div class="kicker" data-i18n="feat_kicker">功能</div>
-      <h2 data-i18n="feat_h2">小而快,恰到好处</h2>
-      <p data-i18n="feat_p">该有的一个不少,多余的一个不加。对标市面主流剪贴板工具,只留最常用的。</p>
+      <div class="kicker" data-i18n="feat_kicker">FastCut 2.0 全新升级</div>
+      <h2 data-i18n="feat_h2">不止剪贴板，更是桌面效率中枢</h2>
+      <p data-i18n="feat_p">保留纯正 Swift 的极致轻快，一次性补齐双栏预览、图片搜字、收藏分类与本地 AI 截图翻译。</p>
     </div>
   </div>
   <div class="marquee reveal">
     <div class="marquee-track" id="ftrack">
-      <article class="fcard"><h3 data-i18n="feat1_t">全局快捷键</h3><p data-i18n="feat1_d">任意界面按 ⌘⇧V 唤起历史,快捷键可在偏好设置里自定义。</p></article>
-      <article class="fcard"><h3 data-i18n="feat2_t">智能类型识别</h3><p data-i18n="feat2_d">链接、邮箱、文件路径、颜色值、数字自动分辨,一眼看清。</p></article>
-      <article class="fcard"><h3 data-i18n="feat3_t">键盘全操作</h3><p data-i18n="feat3_d">输入即搜索,方向键选择,回车粘贴 —— 双手不离键盘。</p></article>
-      <article class="fcard"><h3 data-i18n="feat4_t">自动回贴</h3><p data-i18n="feat4_d">选中即自动粘回你刚才所在的应用(需辅助功能权限)。</p></article>
-      <article class="fcard"><h3 data-i18n="feat5_t">文本 · 图片 · 文件</h3><p data-i18n="feat5_d">复制什么都记得住,图片和复制的文件路径也一并保存。</p></article>
-      <article class="fcard"><h3 data-i18n="feat6_t">隐私优先</h3><p data-i18n="feat6_d">自动忽略密码管理器标记的敏感内容,历史只存在你本机。</p></article>
-      <article class="fcard"><h3 data-i18n="feat7_t">原生轻量</h3><p data-i18n="feat7_d">纯 Swift 打造,零第三方依赖,常驻菜单栏,几乎不占资源。</p></article>
-      <article class="fcard"><h3 data-i18n="feat8_t">开源免费</h3><p data-i18n="feat8_d">MIT 协议,代码完全公开,欢迎 Star、提 Issue 或自己动手改。</p></article>
+      <article class="fcard"><h3 data-i18n="feat1_t">双栏毛玻璃实时预览</h3><p data-i18n="feat1_d">780×500 双栏工作台：完整阅读长代码、查看高清大图尺寸、一键复制 HEX/RGB/HSL 色值。</p></article>
+      <article class="fcard"><h3 data-i18n="feat2_t">本地智能体 AI 截图翻译</h3><p data-i18n="feat2_d">按 ⌘⇧T 框选屏幕或按 ⌘T 翻译条目，直接复用本机 agy / Claude / Codex / Ollama 额度流式出译文。</p></article>
+      <article class="fcard"><h3 data-i18n="feat3_t">Apple Vision 截图搜字</h3><p data-i18n="feat3_d">离线自动识别复制图片中的中/英/日/韩文字，输关键词直接搜出截图，⌘⌥C 一键提取文字。</p></article>
+      <article class="fcard"><h3 data-i18n="feat4_t">置顶收藏 & 七大分类</h3><p data-i18n="feat4_d">⌘P 永久置顶并锁定 ⌘1–9 肌肉记忆槽位，按 Tab 键在全部/收藏/文本/图片/链接/文件/颜色间秒切。</p></article>
+      <article class="fcard"><h3 data-i18n="feat5_t">真实文件 & 多模式回贴</h3><p data-i18n="feat5_d">保留 Finder 真实文件对象粘入微信/Slack，⇧↩ 纯文本或路径粘贴，⌘O 直接打开链接或访达定位。</p></article>
+      <article class="fcard"><h3 data-i18n="feat6_t">隐私保护全副武装</h3><p data-i18n="feat6_d">自动跳过密码管理器敏感项，支持自定义忽略应用列表与菜单栏定时暂停监听。</p></article>
+      <article class="fcard"><h3 data-i18n="feat7_t">原生四语 & 输入法友好</h3><p data-i18n="feat7_d">内置中/英/日/韩完整界面本地化，深度适配中文拼音与日韩输入法组词，零第三方依赖。</p></article>
+      <article class="fcard"><h3 data-i18n="feat8_t">开源免费 · MIT 协议</h3><p data-i18n="feat8_d">代码 100% 公开透明，历史数据仅保存在你本机，一行命令即可安装或自行编译。</p></article>
     </div>
   </div>
 </section>
@@ -103,13 +103,18 @@
   <div class="wrap">
     <div class="section-head reveal">
       <div class="kicker" data-i18n="kbd_kicker">键盘驱动</div>
-      <h2 data-i18n="kbd_h2">双手不离键盘</h2>
-      <p data-i18n="kbd_p">唤起、搜索、选择、粘贴、删除,一整套流程都能用键盘完成。</p>
+      <h2 data-i18n="kbd_h2">双手不离键盘的极致流畅</h2>
+      <p data-i18n="kbd_p">唤起、筛选、快贴、置顶、截图识字翻译 —— 每一个高频动作都有趁手的按键。</p>
     </div>
     <div class="keys">
       <div class="keyrow reveal"><kbd>⌘</kbd><kbd>⇧</kbd><kbd>V</kbd><span data-i18n="kbd_summon">唤起历史</span></div>
-      <div class="keyrow reveal"><kbd>↑</kbd><kbd>↓</kbd><span data-i18n="kbd_select">选择</span></div>
-      <div class="keyrow reveal"><kbd>↩</kbd><span data-i18n="kbd_paste">粘贴</span></div>
+      <div class="keyrow reveal"><kbd>⌘</kbd><kbd>⇧</kbd><kbd>T</kbd><span data-i18n="kbd_shot_tr">全局截图翻译</span></div>
+      <div class="keyrow reveal"><kbd>⌘</kbd><kbd>1–9</kbd><span data-i18n="kbd_quick">秒贴第 1–9 条</span></div>
+      <div class="keyrow reveal"><kbd>⇥</kbd><span data-i18n="kbd_filter">切换分类标签</span></div>
+      <div class="keyrow reveal"><kbd>⌘</kbd><kbd>T</kbd><span data-i18n="kbd_translate">AI 翻译当前项</span></div>
+      <div class="keyrow reveal"><kbd>⌘</kbd><kbd>P</kbd><span data-i18n="kbd_pin">置顶收藏</span></div>
+      <div class="keyrow reveal"><kbd>↩</kbd><span data-i18n="kbd_paste">粘贴 / 粘贴译文</span></div>
+      <div class="keyrow reveal"><kbd>⇧</kbd><kbd>↩</kbd><span data-i18n="kbd_plain">纯文本 / 路径 / OCR</span></div>
       <div class="keyrow reveal"><kbd>⌘</kbd><kbd>⇧</kbd><kbd>⌫</kbd><span data-i18n="kbd_delete">删除该条</span></div>
       <div class="keyrow reveal"><kbd>⎋</kbd><span data-i18n="kbd_close">关闭</span></div>
     </div>
@@ -121,12 +126,12 @@
   <div class="wrap">
     <div class="section-head reveal">
       <div class="kicker" data-i18n="dl_kicker">下载</div>
-      <h2 data-i18n="dl_h2">现在就装上 FastCut</h2>
-      <p data-i18n="dl_p">免费、开源,几秒钟搞定。</p>
+      <h2 data-i18n="dl_h2">现在就升级 FastCut 2.0</h2>
+      <p data-i18n="dl_p">免费、开源，几秒钟搞定安装。</p>
     </div>
     <div class="dl-card reveal">
       <img class="os" src="assets/icon-192.png" alt="FastCut">
-      <h3>FastCut for macOS</h3>
+      <h3>FastCut 2.0 for macOS</h3>
       <div class="req" data-i18n="dl_req">macOS 14 或更高 · Apple Silicon</div>
       <div class="dl-count" id="dl-count" hidden>↓ <span id="dl-n"></span> <span data-i18n="dl_downloads">次下载</span></div>
 
@@ -140,7 +145,7 @@
         <a class="btn btn-ghost" href="https://github.com/7757/FastCut#-installation" target="_blank" rel="noopener">Homebrew</a>
         <a class="btn btn-ghost" href="https://github.com/7757/FastCut#build" target="_blank" rel="noopener" data-i18n="dl_source">源码构建</a>
       </div>
-      <p class="note" data-i18n="dl_note">一行命令自动下载、安装并启动。手动下载 .app 时,首次打开请<strong>右键 → 打开</strong>(应用为自签名)。</p>
+      <p class="note" data-i18n="dl_note">一行命令自动下载、安装并启动。手动下载 .app 时，首次打开请<strong>右键 → 打开</strong>（应用为自签名）。</p>
     </div>
   </div>
 </section>
@@ -150,9 +155,19 @@
   <div class="wrap">
     <div class="section-head reveal">
       <div class="kicker" data-i18n="clog_kicker">更新日志</div>
-      <h2 data-i18n="clog_h2">持续更新中</h2>
+      <h2 data-i18n="clog_h2">持续进化中</h2>
     </div>
     <div class="changelog">
+      <article class="clog reveal">
+        <div class="clog-ver">v2.0.0 <span>2026-12-30</span></div>
+        <ul>
+          <li data-i18n="clog_200_1">全新 780×500 双栏毛玻璃工作台：支持长代码全文、高清大图、HEX/RGB/HSL 色卡与文件状态实时预览。</li>
+          <li data-i18n="clog_200_2">新增本地智能体 AI 翻译（⌘T）与全局截图识字翻译（⌘⇧T），直接复用本机 Antigravity agy / Claude / Codex / Ollama 额度流式输出。</li>
+          <li data-i18n="clog_200_3">内置原生 Apple Vision 多语图片 OCR，复制的截图可直接通过关键词搜索并一键提取文字（⌘⌥C / ⇧↩）。</li>
+          <li data-i18n="clog_200_4">新增置顶收藏（⌘P）、七大分类筛选栏（Tab 切换）、行内 ⌘1–9 快捷键角标、真实 Finder 文件粘贴、忽略应用列表与定时暂停监听。</li>
+          <li data-i18n="clog_200_5">完整支持中/英/日/韩四语原生界面，并彻底修复中文/日韩输入法组词按键冲突。</li>
+        </ul>
+      </article>
       <article class="clog reveal">
         <div class="clog-ver">v1.0.2 <span>2026-07-06</span></div>
         <ul>
@@ -182,10 +197,10 @@
 <!-- CTA -->
 <section style="padding:40px 0">
   <div class="cta reveal">
-    <h2 data-i18n="cta_h2">让复制粘贴,快如闪电。</h2>
-    <p data-i18n="cta_p">免费、开源、原生。给你的 Mac 装上更聪明的剪贴板。</p>
+    <h2 data-i18n="cta_h2">让复制粘贴与截图翻译，快如闪电。</h2>
+    <p data-i18n="cta_p">免费、开源、纯正原生。给你的 Mac 装上真正懂你的剪贴板工作台。</p>
     <div class="actions">
-      <a class="btn btn-primary btn-lg" href="#download" data-i18n="btn_download">免费下载</a>
+      <a class="btn btn-primary btn-lg" href="#download" data-i18n="btn_download">免费下载 v2.0</a>
       <a class="btn btn-ghost btn-lg" href="https://github.com/7757/FastCut" target="_blank" rel="noopener" data-i18n="btn_github_view">在 GitHub 查看</a>
     </div>
   </div>
@@ -197,7 +212,7 @@
     <div class="foot">
       <div>
         <a class="brand" href="#top"><img src="assets/icon-64.png" alt="FastCut" style="width:28px;height:28px;border-radius:7px"> FastCut</a>
-        <p class="tag" data-i18n="foot_tag">原生、轻量、开源的 macOS 剪贴板历史管理器。</p>
+        <p class="tag" data-i18n="foot_tag">原生、轻量、开源的 macOS 智能剪贴板与 AI 截图翻译工作台。</p>
         <a class="author" href="https://github.com/7757" target="_blank" rel="noopener" title="GitHub">
           <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
           <span data-i18n="foot_author">作者 · musk</span>
@@ -227,16 +242,13 @@
 </footer>
 
 <script>
-  // frosted floating nav after scrolling begins
   const nav = document.getElementById('nav');
   const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 16);
   onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
 
-  // duplicate marquee cards for a seamless loop
   const track = document.getElementById('ftrack');
   if (track) track.innerHTML += track.innerHTML;
 
-  // reveal on view
   const io = new IntersectionObserver((entries) => {
     entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
   }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
@@ -246,7 +258,6 @@
 
   document.getElementById('year').textContent = new Date().getFullYear();
 
-  // live download count from GitHub releases (hidden if unavailable)
   fetch('https://api.github.com/repos/7757/FastCut/releases')
     .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
     .then(function (rels) {
@@ -259,7 +270,7 @@
       }
     }).catch(function () {});
 </script>
-<script src="i18n.js?v=9"></script>
+<script src="i18n.js?v=10"></script>
 <!-- Privacy-friendly analytics (GoatCounter) -->
 <script data-goatcounter="https://musk-lai.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>

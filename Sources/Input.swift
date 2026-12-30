@@ -14,9 +14,8 @@ func carbonModifiers(from flags: NSEvent.ModifierFlags) -> UInt32 {
     return m
 }
 
-// MARK: - Global hotkey (Carbon)
+// MARK: - Global hotkey (Carbon, multi-ID)
 
-// A single global handler dispatches by hotkey id to the registered closures.
 private var fcHotKeyActions: [UInt32: () -> Void] = [:]
 private var fcCarbonHandlerInstalled = false
 private let fcHotKeySignature: OSType = 0x46435554 // 'FCUT'
@@ -38,17 +37,19 @@ private func fcInstallCarbonHandler() {
 
 final class HotKeyManager {
     private var ref: EventHotKeyRef?
-    private let id: UInt32 = 1
+    private let id: UInt32
     private var registeredCode: UInt32?
     private var registeredModifiers: UInt32?
     var action: (() -> Void)?
 
-    /// Register the global hotkey. Returns false if the combo could not be
-    /// claimed (e.g. already owned by another app); in that case the previously
-    /// working hotkey is left intact.
+    init(id: UInt32 = 1) {
+        self.id = id
+    }
+
+    /// Register the global hotkey. Returns false if the combo could not be claimed;
+    /// in that case any previously working hotkey for this ID is left intact.
     @discardableResult
     func register(keyCode: UInt32, modifiers: UInt32) -> Bool {
-        // Re-registering the identical, already-active combo is a no-op success.
         if ref != nil, registeredCode == keyCode, registeredModifiers == modifiers {
             return true
         }
@@ -59,11 +60,9 @@ final class HotKeyManager {
         let status = RegisterEventHotKey(keyCode, modifiers, hkID,
                                          GetEventDispatcherTarget(), 0, &newRef)
         guard status == noErr, let newRef else {
-            NSLog("FastCut: hotkey registration failed (status \(status)); keeping previous hotkey")
+            NSLog("FastCut: hotkey #\(id) registration failed (status \(status)); keeping previous hotkey")
             return false
         }
-        // Success: only now drop the old registration and swap in the new one,
-        // so a failed change never leaves the app with no working hotkey.
         if let old = ref { UnregisterEventHotKey(old) }
         ref = newRef
         registeredCode = keyCode
@@ -73,6 +72,7 @@ final class HotKeyManager {
 
     func unregister() {
         if let r = ref { UnregisterEventHotKey(r); ref = nil }
+        fcHotKeyActions[id] = nil
         registeredCode = nil
         registeredModifiers = nil
     }
@@ -92,9 +92,8 @@ enum Paster {
     }
 
     static func paste() {
-        // Use a private (empty) event-source state so physically-held hotkey
-        // modifiers (e.g. the ⇧ from ⌘⇧V) are NOT merged into the synthesized
-        // event — otherwise Cmd+V could arrive as Cmd+Shift+V ("paste & match").
+        // Private empty event-source state prevents physically held hotkey modifiers
+        // (e.g. Shift from ⌘⇧V or ⇧↩) from leaking into the synthesized Cmd+V event.
         let src = CGEventSource(stateID: .privateState)
         let v = CGKeyCode(kVK_ANSI_V)
         let down = CGEvent(keyboardEventSource: src, virtualKey: v, keyDown: true)
@@ -116,6 +115,57 @@ enum LoginItem {
         } catch {
             NSLog("FastCut: login-item update failed \(error)")
         }
+    }
+}
+
+// MARK: - Resilient Browser URL Opener (skips zombie --headless browser instances)
+
+enum URLOpener {
+    static func open(_ url: URL) {
+        if let scheme = url.scheme?.lowercased(), (scheme == "http" || scheme == "https"),
+           let appURL = NSWorkspace.shared.urlForApplication(toOpen: url),
+           let bundleID = Bundle(url: appURL)?.bundleIdentifier {
+            let running = NSRunningApplication.runningApplications(withBundleIdentifier: bundleID)
+            if running.count > 1 {
+                // Developers often have lingering `--headless` Chrome/Chromium processes registered
+                // under the same bundle ID, which hijack LaunchServices URL events into a black hole.
+                if let guiApp = running.last(where: { !isHeadlessProcess($0.processIdentifier) }) {
+                    if sendGetURLEvent(url, toPID: guiApp.processIdentifier) {
+                        guiApp.activate()
+                        return
+                    }
+                }
+            }
+        }
+        let cfg = NSWorkspace.OpenConfiguration()
+        cfg.activates = true
+        NSWorkspace.shared.open(url, configuration: cfg, completionHandler: nil)
+    }
+
+    private static func sendGetURLEvent(_ url: URL, toPID pid: pid_t) -> Bool {
+        let target = NSAppleEventDescriptor(processIdentifier: pid)
+        let event = NSAppleEventDescriptor(
+            eventClass: AEEventClass(kInternetEventClass),
+            eventID: AEEventID(kAEGetURL),
+            targetDescriptor: target,
+            returnID: AEReturnID(kAutoGenerateReturnID),
+            transactionID: AETransactionID(kAnyTransactionID)
+        )
+        event.setParam(NSAppleEventDescriptor(string: url.absoluteString), forKeyword: AEKeyword(keyDirectObject))
+        guard let aeDesc = event.aeDesc else { return false }
+        var reply = AppleEvent()
+        let status = AESendMessage(aeDesc, &reply, AESendMode(kAENoReply), kAEDefaultTimeout)
+        return status == noErr
+    }
+
+    private static func isHeadlessProcess(_ pid: pid_t) -> Bool {
+        var mib: [Int32] = [CTL_KERN, KERN_PROCARGS2, pid]
+        var size: Int = 0
+        guard sysctl(&mib, 3, nil, &size, nil, 0) == 0, size > 0 else { return false }
+        var buf = [UInt8](repeating: 0, count: size)
+        guard sysctl(&mib, 3, &buf, &size, nil, 0) == 0 else { return false }
+        let str = String(decoding: buf, as: UTF8.self)
+        return str.contains("--headless")
     }
 }
 

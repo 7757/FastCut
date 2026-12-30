@@ -24,8 +24,8 @@ cat > "$CONTENTS/Info.plist" <<'PLIST'
     <key>CFBundleIdentifier</key>      <string>com.fastcut.clipboard</string>
     <key>CFBundleExecutable</key>      <string>FastCut</string>
     <key>CFBundlePackageType</key>     <string>APPL</string>
-    <key>CFBundleShortVersionString</key> <string>1.0.2</string>
-    <key>CFBundleVersion</key>         <string>1</string>
+    <key>CFBundleShortVersionString</key> <string>2.0.0</string>
+    <key>CFBundleVersion</key>         <string>2</string>
     <key>LSMinimumSystemVersion</key>  <string>14.0</string>
     <key>LSUIElement</key>             <true/>
     <key>NSHighResolutionCapable</key> <true/>
@@ -40,6 +40,7 @@ swiftc -O -swift-version 5 \
     -target arm64-apple-macos14.0 \
     -framework AppKit -framework SwiftUI -framework Carbon \
     -framework ServiceManagement -framework CryptoKit \
+    -framework Vision -framework UniformTypeIdentifiers \
     "$ROOT"/Sources/*.swift \
     -o "$BIN"
 
